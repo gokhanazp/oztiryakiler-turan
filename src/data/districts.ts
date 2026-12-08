@@ -197,24 +197,17 @@ export const getDistrictByPageSlug = (pageSlug: string) =>
 
 /**
  * Hizmet × ilçe sayfalarından Google'da dizine eklenecek olan ilçeler.
- * Arama hacmi yüksek, ticari mutfak yoğunluğu fazla ilçeler seçildi.
- * Diğer ilçelerin hizmet × ilçe sayfaları "noindex, follow" olur ve sitemap'e girmez
- * (ilçe sayfaları ve hizmet sayfaları her zaman dizine eklenir).
- * Bir ilçeye gerçek, özgün içerik (fotoğraf, yapılan işler, yorumlar) ekledikçe buraya ekleyin.
+ *
+ * 2026-12-08: Liste bilinçli olarak BOŞ. Search Console'da bu sayfalar ana hizmet
+ * sayfalarıyla tekrar eden içerik olarak değerlendirildi ve ana hizmet sayfalarının
+ * dizine girmesini engelledi ("Tarandı - şu anda dizine eklenmiş değil").
+ * Tüm hizmet × ilçe sayfaları artık "noindex, follow" ve sitemap'e girmez;
+ * ziyaretçiler için açık kalır (ilçe ve hizmet sayfaları her zaman dizine eklenir).
+ *
+ * Bir ilçeye gerçek, özgün içerik (fotoğraf, yapılan işler, yorumlar) ekledikten
+ * SONRA o ilçenin slug'ını buraya ekleyin. Önceki liste: sisli, besiktas, beyoglu,
+ * fatih, bakirkoy, bahcelievler, bagcilar, basaksehir, esenyurt, beylikduzu, kagithane, sariyer.
  */
-export const indexedComboDistricts = [
-  "sisli",
-  "besiktas",
-  "beyoglu",
-  "fatih",
-  "bakirkoy",
-  "bahcelievler",
-  "bagcilar",
-  "basaksehir",
-  "esenyurt",
-  "beylikduzu",
-  "kagithane",
-  "sariyer",
-];
+export const indexedComboDistricts: string[] = [];
 
 export const isComboIndexed = (districtSlug: string) => indexedComboDistricts.includes(districtSlug);
